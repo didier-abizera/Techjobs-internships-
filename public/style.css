@@ -1,0 +1,253 @@
+/* style.css
+   Styling for TechJobs & Internships.
+   Theme: looks a bit like a developer's terminal, since our
+   audience is students and devs looking for tech jobs.
+*/
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background-color: #F7F5F0;
+  color: #1B2430;
+  font-family: 'Inter', sans-serif;
+  padding: 40px 20px;
+  line-height: 1.5;
+}
+
+/* ---------- Header ---------- */
+
+.top-bar {
+  max-width: 700px;
+  margin: 0 auto 32px auto;
+  text-align: center;
+}
+
+.top-bar h1 {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 2.2rem;
+  font-weight: 700;
+}
+
+.top-bar .amp {
+  color: #D4A054;
+}
+
+.subtitle {
+  color: #5C6B73;
+  margin-top: 8px;
+  font-size: 0.95rem;
+}
+
+/* ---------- The search "console" box ---------- */
+
+.console {
+  max-width: 700px;
+  margin: 0 auto 24px auto;
+  background-color: #1B2430;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.console-bar {
+  padding: 10px 14px;
+  display: flex;
+  gap: 8px;
+}
+
+.dot {
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  display: inline-block;
+}
+
+.dot.red { background-color: #E5605A; }
+.dot.yellow { background-color: #E5B75A; }
+.dot.green { background-color: #6B8F71; }
+
+.console-body {
+  padding: 20px 24px 26px 24px;
+}
+
+.prompt {
+  color: #D4A054;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.95rem;
+  display: block;
+  margin-bottom: 8px;
+}
+
+#query-input {
+  width: 100%;
+  padding: 12px 14px;
+  border: none;
+  border-radius: 6px;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 1rem;
+  margin-bottom: 16px;
+}
+
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.filters select {
+  padding: 8px 10px;
+  border-radius: 6px;
+  border: none;
+  font-family: 'Inter', sans-serif;
+  font-size: 0.9rem;
+}
+
+.remote-toggle {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: #F7F5F0;
+  font-size: 0.9rem;
+}
+
+.console-body button {
+  background-color: #D4A054;
+  color: #1B2430;
+  border: none;
+  padding: 12px 24px;
+  border-radius: 6px;
+  font-family: 'Space Grotesk', sans-serif;
+  font-weight: 700;
+  font-size: 1rem;
+  cursor: pointer;
+}
+
+.console-body button:hover {
+  background-color: #c69344;
+}
+
+/* ---------- Sort bar (only shows after a search) ---------- */
+
+.sort-bar {
+  max-width: 700px;
+  margin: 0 auto 16px auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.9rem;
+  color: #5C6B73;
+}
+
+.sort-bar select {
+  padding: 6px 8px;
+  border-radius: 6px;
+  border: 1px solid #5C6B73;
+  margin-left: 6px;
+}
+
+/* ---------- Status messages (loading, error, empty) ---------- */
+
+.status-message {
+  max-width: 700px;
+  margin: 0 auto 16px auto;
+  padding: 16px;
+  border-radius: 8px;
+  background-color: #E9E5DA;
+  color: #1B2430;
+  text-align: center;
+}
+
+/* ---------- Job result cards ---------- */
+
+.results {
+  max-width: 700px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.job-card {
+  background-color: #FFFFFF;
+  border: 1px solid #E0DCD2;
+  border-radius: 8px;
+  padding: 18px 20px;
+}
+
+.job-card h3 {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 1.1rem;
+  margin-bottom: 4px;
+}
+
+.job-card .company-line {
+  color: #5C6B73;
+  font-size: 0.9rem;
+  margin-bottom: 8px;
+}
+
+.job-card .meta-line {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.8rem;
+  color: #5C6B73;
+  margin-bottom: 12px;
+}
+
+.job-card .intern-tag {
+  background-color: #6B8F71;
+  color: #FFFFFF;
+  padding: 2px 8px;
+  border-radius: 4px;
+  font-size: 0.75rem;
+  margin-right: 6px;
+}
+
+.job-card a.apply-link {
+  display: inline-block;
+  background-color: #1B2430;
+  color: #F7F5F0;
+  text-decoration: none;
+  padding: 8px 16px;
+  border-radius: 6px;
+  font-size: 0.9rem;
+}
+
+.job-card a.apply-link:hover {
+  background-color: #333f4f;
+}
+
+/* ---------- Footer ---------- */
+
+footer {
+  max-width: 700px;
+  margin: 40px auto 0 auto;
+  text-align: center;
+  font-size: 0.85rem;
+  color: #5C6B73;
+}
+
+footer a {
+  color: #1B2430;
+}
+
+/* ---------- Small helper class ---------- */
+
+.hidden {
+  display: none;
+}
+
+/* ---------- Mobile ---------- */
+
+@media (max-width: 600px) {
+  .top-bar h1 {
+    font-size: 1.6rem;
+  }
+
+  .filters {
+    flex-direction: column;
+  }
+}

@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>TechJobs & Internships</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- Fonts I picked for this project -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="top-bar">
+    <h1>TechJobs <span class="amp">&amp;</span> Internships</h1>
+    <p class="subtitle">Real listings, pulled live from the web. Built for devs and students.</p>
+  </header>
+
+  <main>
+
+    <!-- The search area, looks like a little terminal -->
+    <section class="console">
+      <div class="console-bar">
+        <span class="dot red"></span>
+        <span class="dot yellow"></span>
+        <span class="dot green"></span>
+      </div>
+
+      <form id="search-form" class="console-body">
+        <label for="query-input" class="prompt">$ search</label>
+        <input
+          type="text"
+          id="query-input"
+          placeholder="e.g. frontend developer in Kigali"
+          autocomplete="off"
+          required
+        >
+
+        <div class="filters">
+          <select id="employment-filter">
+            <option value="">All job types</option>
+            <option value="FULLTIME">Full-time</option>
+            <option value="PARTTIME">Part-time</option>
+            <option value="CONTRACTOR">Contract</option>
+            <option value="INTERN">Internship</option>
+          </select>
+
+          <select id="date-filter">
+            <option value="all">Any time</option>
+            <option value="today">Today</option>
+            <option value="3days">Last 3 days</option>
+            <option value="week">This week</option>
+            <option value="month">This month</option>
+          </select>
+
+          <label class="remote-toggle">
+            <input type="checkbox" id="remote-filter">
+            Remote only
+          </label>
+        </div>
+
+        <button type="submit">Search jobs</button>
+      </form>
+    </section>
+
+    <!-- Sort control, only shows once we have results -->
+    <div id="sort-bar" class="sort-bar hidden">
+      <span id="result-count"></span>
+      <label>
+        Sort by:
+        <select id="sort-select">
+          <option value="relevance">Relevance</option>
+          <option value="newest">Newest first</option>
+        </select>
+      </label>
+    </div>
+
+    <!-- This is where messages show up: loading, errors, empty results -->
+    <div id="status-message" class="status-message hidden"></div>
+
+    <!-- The job cards get added here by script.js -->
+    <div id="results" class="results"></div>
+
+  </main>
+
+  <footer>
+    <p>Job data provided by the <a href="https://rapidapi.com/letscrape-6bRBa3QguO5/api/jsearch" target="_blank" rel="noopener">JSearch API</a>.</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
