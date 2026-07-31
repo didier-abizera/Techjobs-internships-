@@ -4,7 +4,7 @@ Search real tech jobs and internships in one place — filter by role, employmen
 
 **Live application:** https://www.didatech.tech
 
-**Demo video:** [add link once recorded]
+**Demo video:** https://youtu.be/DkYpUeAKvdc
 
 ## Table of Contents
 - [The Problem It Solves](#the-problem-it-solves)
