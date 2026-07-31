@@ -3,6 +3,7 @@
 Search real tech jobs and internships in one place — filter by role, employment type, and remote status, powered by live listings pulled from across the web.
 
 **Live application:** http://www.didatech.tech
+
 **Demo video:** [add link once recorded]
 
 ## Table of Contents
