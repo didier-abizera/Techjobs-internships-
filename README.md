@@ -2,8 +2,7 @@
 
 Search real tech jobs and internships in one place — filter by role, employment type, and remote status, powered by live listings pulled from across the web.
 
-**Live application:** http://www.didatech.tech
-
+**Live application:** https://www.didatech.tech
 **Demo video:** [add link once recorded]
 
 ## Table of Contents
@@ -88,7 +87,7 @@ The application is deployed across three servers: two web servers that each run 
 | Web server 2 | 34.227.115.24 |
 | Load balancer | 52.91.67.249 |
 
-Traffic reaches the application through the load balancer at **http://www.didatech.tech**.
+Traffic reaches the application through the load balancer at **https://www.didatech.tech** (plain HTTP requests are automatically redirected to HTTPS).
 
 ### Step 1: Deploy to each web server
 
@@ -144,11 +143,31 @@ After editing the configuration:
     sudo haproxy -c -f /etc/haproxy/haproxy.cfg   # validate the config
     sudo systemctl restart haproxy
 
+### Bonus: HTTPS with a real SSL certificate
+
+A free SSL certificate was obtained from Let's Encrypt using Certbot in standalone mode, then configured directly in HAProxy:
+
+    sudo certbot certonly --standalone -d didatech.tech -d www.didatech.tech
+    sudo cat /etc/letsencrypt/live/didatech.tech/fullchain.pem /etc/letsencrypt/live/didatech.tech/privkey.pem | sudo tee /etc/haproxy/certs/didatech.tech.pem
+
+HAProxy was then configured with an additional frontend on port 443, and the original port 80 frontend was updated to redirect all traffic to HTTPS:
+
+    frontend techjobs_frontend
+        bind *:80
+        http-request redirect scheme https code 301 unless { ssl_fc }
+        default_backend techjobs_backend
+
+    frontend techjobs_https
+        bind *:443 ssl crt /etc/haproxy/certs/didatech.tech.pem
+        default_backend techjobs_backend
+
+The result: any request to `http://www.didatech.tech` is automatically redirected to the secure `https://` version.
+
 ### Step 3: Verify load balancing
 
 Requests through the load balancer were tested repeatedly to confirm both servers respond correctly:
 
-    curl -s "http://www.didatech.tech/api/jobs?query=developer"
+    curl -s "https://www.didatech.tech/api/jobs?query=developer"
 
 Multiple consecutive requests all returned `200 OK` with real job data, confirming the load balancer is correctly distributing traffic and both backend servers are healthy.
 
@@ -191,6 +210,7 @@ The application handles failure cases gracefully and gives the user clear feedba
 - **dotenv** — used to load environment variables (the API key) securely.
 - **pm2** — process manager used to keep the app running persistently on the deployment servers.
 - **HAProxy** — load balancer software running on the load balancer server.
+- **Let's Encrypt / Certbot** — free SSL certificate provider used to enable HTTPS. https://letsencrypt.org
 
 Job data is provided by JSearch, which aggregates listings from third-party job boards. Availability and accuracy of listings depend on those original sources.
 
