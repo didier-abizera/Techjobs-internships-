@@ -251,3 +251,13 @@ footer a {
     flex-direction: column;
   }
 }
+
+.job-card .meta-row {
+  font-size: 0.9rem;
+  color: #333f4f;
+  margin-bottom: 4px;
+}
+
+.job-card .meta-row strong {
+  color: #1B2430;
+}

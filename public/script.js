@@ -32,6 +32,13 @@ sortSelect.addEventListener('change', function () {
   showJobs(sortedJobs);
 });
 
+// When the page first loads, show some jobs right away
+// so the user isn't staring at a blank page.
+window.addEventListener('DOMContentLoaded', function () {
+  queryInput.value = 'software developer jobs and internships';
+  searchForJobs();
+});
+
 // Main function that asks our server for job data
 async function searchForJobs() {
   const query = queryInput.value.trim();
@@ -68,7 +75,7 @@ async function searchForJobs() {
       return;
     }
 
-    // JSearch puts the job list inside "data.data"
+    // JSearch puts the job list inside "data.data.jobs"
     const jobs = (data.data && data.data.jobs) || [];
 
     if (jobs.length === 0) {
@@ -112,9 +119,17 @@ function buildJobCard(job) {
   const title = job.job_title || 'Job title not available';
   const company = job.employer_name || 'Unknown company';
   const location = job.job_location || (job.job_is_remote ? 'Remote' : 'Location not listed');
-  const jobType = job.job_employment_type || '';
+  const jobType = job.job_employment_type || 'Type not listed';
   const postedTime = job.job_posted_at || 'Date not listed';
   const applyLink = job.job_apply_link || '#';
+
+  // Some jobs include a deadline, some do not.
+  // We only show this row if the data actually has one.
+  let deadlineRow = '';
+  if (job.job_offer_expiration_datetime_utc) {
+    const deadlineDate = job.job_offer_expiration_datetime_utc.split('T')[0];
+    deadlineRow = '<div class="meta-row"><strong>Deadline:</strong> ' + escapeHtml(deadlineDate) + '</div>';
+  }
 
   // Show a green "Internship" tag if this job is an internship
   let internTag = '';
@@ -124,8 +139,11 @@ function buildJobCard(job) {
 
   card.innerHTML =
     '<h3>' + escapeHtml(title) + '</h3>' +
-    '<div class="company-line">' + escapeHtml(company) + ' &middot; ' + escapeHtml(location) + '</div>' +
-    '<div class="meta-line">' + internTag + escapeHtml(jobType) + ' &middot; Posted ' + escapeHtml(postedTime) + '</div>' +
+    '<div class="meta-row"><strong>Company:</strong> ' + escapeHtml(company) + '</div>' +
+    '<div class="meta-row"><strong>Location:</strong> ' + escapeHtml(location) + '</div>' +
+    '<div class="meta-row"><strong>Type:</strong> ' + internTag + escapeHtml(jobType) + '</div>' +
+    '<div class="meta-row"><strong>Posted:</strong> ' + escapeHtml(postedTime) + '</div>' +
+    deadlineRow +
     '<a class="apply-link" href="' + applyLink + '" target="_blank" rel="noopener">View &amp; Apply &rarr;</a>';
 
   return card;
